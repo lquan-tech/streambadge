@@ -1,0 +1,30 @@
+[package]
+name = "streambadge"
+version = "1.0.0"
+edition = "2024"
+description = "StreamBadge Desktop"
+license = "MIT"
+
+[dependencies]
+base64 = "0.22"
+regex = "1"
+rfd = { version = "0.17", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.37"
+wry = { version = "0.57", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+] }
+
+[build-dependencies]
+tauri-winres = "0.3"
+
+[profile.release]
+strip = true
+opt-level = "s"

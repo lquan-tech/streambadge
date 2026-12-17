@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>StreamBadge</title>
+  <style>/*STYLE*/</style>
+</head>
+<body data-mode="pair">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6.5 9 3 3-3 3m6 0H17"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4 2.6c-1 .6-1.3 1-1.3 2M12 17h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+    <symbol id="i-pair" viewBox="0 0 24 24"><path d="m15 6 3-3 3 3M18 3v10a5 5 0 0 1-5 5h-2M9 18l-3 3-3-3m3 3V11a5 5 0 0 1 5-5h2"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2m9.2-9.2a6.5 6.5 0 0 1 0 9.2M4.5 4.5a10.6 10.6 0 0 0 0 15m15-15a10.6 10.6 0 0 1 0 15"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.8 12S5.3 4.8 12 4.8 22.2 12 22.2 12 18.7 19.2 12 19.2 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="m3 3 18 18m-4.3-4.3A9.3 9.3 0 0 1 12 19C5 19 2 12 2 12a18 18 0 0 1 4.4-5.6M10 5.2A9 9 0 0 1 12 5c7 0 10 7 10 7a20 20 0 0 1-2.4 3.4M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 4.9A19 19 0 0 1 9.3 3.5l.7 1.4a18 18 0 0 1 4 0l.7-1.4A19 19 0 0 1 19 4.9c2.3 3.5 3.5 7.5 3.2 11.8a16 16 0 0 1-5.4 2.8l-1.2-1.9a11 11 0 0 0 2.1-1.1l-.5-.4A12.4 12.4 0 0 1 6.8 16l-.5.5a11 11 0 0 0 2.1 1.1l-1.2 1.9a16 16 0 0 1-5.4-2.8C1.5 12.4 2.7 8.4 5 4.9ZM7 12.3a1.9 2.15 0 1 0 3.8 0 1.9 2.15 0 1 0-3.8 0Zm6.2 0a1.9 2.15 0 1 0 3.8 0 1.9 2.15 0 1 0-3.8 0Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5M7 11l-2.5 2.5a4.25 4.25 0 0 0 6 6L13 17m-2-10 2.5-2.5a4.25 4.25 0 1 1 6 6L17 13"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.5v2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 18l2.5-7h17l-2.6 8a1.5 1.5 0 0 1-1.5 1H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M12 17v3m-4 1h8"/><path stroke="none" fill="currentColor" d="M10 7.5v6l5-3Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4m-2 0v3m6 2 2-2m-8 8.5 3-3.5"/><circle cx="12" cy="13.5" r="8.4"/></symbol>
+    <symbol id="i-quality" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5v5M10 9.5v5M6 12h4m3.5-2.5v5h1.4a2.5 2.5 0 0 0 0-5Z" stroke-width="1.55"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.7-1.8 6.8 5.2-2.8 5.2 2.8-1.8-6.8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.9a1.7 1.7 0 0 1 2.6-1.45L20 10.52a1.74 1.74 0 0 1 0 2.96L8.6 20.55A1.7 1.7 0 0 1 6 19.1Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Zm5 5 6 6m-6 0 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#5eefd0"/><path d="M7.5 15.5v5m5.25-10v15M18 7v22m5.25-17v12m5.25-8.5v5" stroke="#0b1920" stroke-width="3.3" stroke-linecap="round"/></svg>
+      StreamBadge
+    </div>
+    <nav aria-label="Màn hình">
+      <button id="studioTab" aria-pressed="true"><svg><use href="#i-grid"/></svg>Điều khiển</button>
+      <button id="logsTab" aria-pressed="false"><svg><use href="#i-terminal"/></svg>Nhật ký</button>
+    </nav>
+    <button id="help"><svg><use href="#i-help"/></svg>Hướng dẫn</button>
+    <div class="window-buttons">
+      <button data-command="minimize" title="Thu nhỏ"><svg><use href="#i-min"/></svg></button>
+      <button data-command="maximize" title="Phóng to / Khôi phục"><svg><use href="#i-max"/></svg></button>
+      <button data-command="close" title="Đóng"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="studio" class="page">
+      <div class="toolbar">
+        <h1>Phiên Go Live <span id="status" role="status">Chưa chạy</span></h1>
+        <div id="modes" role="group" aria-label="Chế độ">
+          <button data-mode="pair" aria-pressed="true"><svg><use href="#i-pair"/></svg>Phát &amp; xem</button>
+          <button data-mode="stream" aria-pressed="false"><svg><use href="#i-radio"/></svg>Chỉ phát</button>
+          <button data-mode="watch" aria-pressed="false"><svg><use href="#i-eye"/></svg>Chỉ xem</button>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="panel connection">
+          <h2><svg class="discord"><use href="#i-discord"/></svg>Kết nối Discord</h2>
+          <label class="caption" for="link">Liên kết kênh thoại</label>
+          <div class="field channel">
+            <svg><use href="#i-link"/></svg>
+            <input id="link" type="url" placeholder="https://discord.com/channels/…" spellcheck="false" autocomplete="off" maxlength="2048">
+            <button id="paste" data-command="paste"><svg><use href="#i-paste"/></svg>Dán</button>
+          </div>
+          <div class="accounts-title">
+            <h3>Tài khoản</h3>
+            <button id="clearTokens" class="text-button" hidden>Xóa token</button>
+            <button id="addStreamer" class="stream-only"><svg><use href="#i-plus"/></svg>Thêm Streamer</button>
+          </div>
+          <template id="streamerRow">
+            <div class="account">
+              <label><span class="badge"><svg><use href="#i-radio"/></svg></span><span class="name"></span></label>
+              <div class="field"><input type="password" autocomplete="off" spellcheck="false" maxlength="512"><button class="reveal" title="Hiện token"><svg><use href="#i-eye"/></svg></button></div>
+              <button class="remove"><svg><use href="#i-close"/></svg></button>
+              <span class="state" hidden></span>
+            </div>
+          </template>
+          <div class="accounts">
+            <div id="streamers" class="stream-only" role="group" aria-label="Tài khoản phát"></div>
+            <div class="account watch-only" data-role="watcher">
+              <label for="watcher"><span class="badge purple"><svg><use href="#i-eye"/></svg></span>Watcher</label>
+              <div class="field"><input id="watcher" type="password" placeholder="Token Watcher" autocomplete="off" spellcheck="false" maxlength="512"><button class="reveal" title="Hiện token"><svg><use href="#i-eye"/></svg></button></div>
+              <span class="state" hidden></span>
+            </div>
+            <div class="account solo-watch">
+              <label for="target"><span class="badge mint"><svg><use href="#i-radio"/></svg></span>Người phát</label>
+              <div class="field"><input id="target" inputmode="numeric" placeholder="ID Discord của người phát" autocomplete="off" maxlength="21"></div>
+            </div>
+          </div>
+          <p class="privacy"><svg><use href="#i-lock"/></svg>Token chỉ dùng trong phiên này, không lưu vào máy.</p>
+        </section>
+        <section class="panel source stream-only">
+          <div class="source-heading">
+            <h2><svg class="mint"><use href="#i-monitor"/></svg>Nguồn phát</h2>
+            <button id="pick" data-command="pick" class="outline"><svg><use href="#i-folder"/></svg>Chọn video</button>
+          </div>
+          <div class="preview">
+            <img id="preview" src="data:image/png;base64,{{AURORA}}" alt="Nền cực quang bên hồ" draggable="false">
+            <div class="overlay">
+              <svg><use id="sourceIcon" href="#i-image"/></svg>
+              <span id="filename">Nền mặc định</span>
+              <button id="reset" data-command="reset" title="Dùng lại nền mặc định" hidden><svg><use href="#i-close"/></svg></button>
+              <button id="audio" title="Bật âm thanh" aria-pressed="false" hidden><svg><use href="#i-muted"/></svg></button>
+              <button id="expand" title="Xem ảnh lớn"><svg><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+          <div class="settings">
+            <div>
+              <label for="quality" class="caption">Chất lượng</label>
+              <div class="field select">
+                <svg><use href="#i-quality"/></svg>
+                <select id="quality">
+                  <option value="badge" selected>180p · 10 FPS</option>
+                  <option value="lite">360p · 10 FPS</option>
+                  <option value="desktop">720p · 24 FPS</option>
+                </select>
+                <svg><use href="#i-down"/></svg>
+              </div>
+            </div>
+            <div>
+              <label for="minutes" class="caption">Thời lượng</label>
+              <div class="field select">
+                <svg><use href="#i-time"/></svg>
+                <select id="minutes">
+                  <option value="0">Không giới hạn</option>
+                  <option value="15">15 phút</option>
+                  <option value="30">30 phút</option>
+                  <option value="60">1 giờ</option>
+                  <option value="120">2 giờ</option>
+                  <option value="custom">Tùy chỉnh…</option>
+                </select>
+                <svg><use href="#i-down"/></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel solo-watch watcher-info">
+          <h2><svg class="purple"><use href="#i-eye"/></svg>Chỉ xem Go Live</h2>
+          <p>Watcher tự vào kênh khi người bạn chọn bắt đầu phát và chỉ theo dõi đúng một người phát. Bạn có thể thu nhỏ ứng dụng trong lúc chờ.</p>
+          <p>Chế độ Chỉ xem chỉ chạy Watcher trong kênh, không gửi tín hiệu Science và không đọc tiến độ huy hiệu.</p>
+          <h3>Lấy ID người phát</h3>
+          <p>Trong Discord, mở <b>Cài đặt người dùng → Nâng cao</b>, bật <b>Chế độ nhà phát triển</b>.</p>
+          <p>Nhấp phải vào người phát, chọn <b>Sao chép ID người dùng</b> rồi dán vào ô Người phát.</p>
+          <p class="note">Watcher chạy nền, không mở màn hình xem hoặc phát âm thanh trên máy.</p>
+        </section>
+      </div>
+      <section id="progressPanel" class="panel progress-panel stream-only" hidden aria-label="Tiến độ tính giờ">
+        <div class="progress-head">
+          <h2><svg class="mint"><use href="#i-award"/></svg>Tiến độ Streaming</h2>
+          <span class="progress-tag"><svg><use href="#i-lock"/></svg>Science bật · quyền riêng tư chỉ đọc</span>
+        </div>
+        <div id="consentNote" class="notice" role="status" hidden></div>
+        <div id="progressRows" class="rounds"></div>
+      </section>
+    </section>
+    <section id="logs" class="page" hidden>
+      <div class="toolbar">
+        <h1>Nhật ký phiên</h1>
+        <button class="outline" id="clearLogs"><svg><use href="#i-trash"/></svg>Xóa nhật ký</button>
+      </div>
+      <div class="panel log-panel">
+        <div class="log-row labels"><span>Thời gian</span><span>Nguồn</span><span>Hoạt động</span></div>
+        <div id="lines" role="log" tabindex="0"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bottom">
+      <div class="clock" title="Thời gian từ khi kết nối Go Live"><svg><use href="#i-timer"/></svg><time id="clock">00:00:00</time></div>
+      <div class="summary stream-only"><svg class="mint"><use href="#i-radio"/></svg><span id="streamCount">1 Streamer</span></div>
+      <div class="summary watch-only"><svg class="purple"><use href="#i-eye"/></svg>1 Watcher</div>
+      <button id="run"><svg><use href="#i-play"/></svg><span>Bắt đầu phiên</span></button>
+    </div>
+  </footer>
+  <div id="toast" role="alert" hidden></div>
+  <dialog id="guide">
+    <div class="dialog-heading"><h2>Hướng dẫn nhanh</h2><button class="dismiss" title="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <ol>
+      <li><b>Chọn kênh thoại.</b> Trong Discord, nhấp phải kênh thoại thường → Sao chép liên kết. Dán vào ô liên kết.</li>
+      <li><b>Thêm tài khoản.</b> Nhấn <b>+ Thêm Streamer</b> cho mỗi luồng bổ sung. Nhấn × để xóa dòng. Mỗi ô cần một tài khoản riêng có quyền vào kênh.</li>
+      <li><b>Chọn nguồn phát.</b> Nền mặc định không có âm thanh. Video MP4, MKV, MOV và WebM phát lặp; dùng biểu tượng loa trên ảnh để bật tiếng. Chất lượng mặc định 180p/10 FPS giống BadgeMaxxer.</li>
+      <li><b>Bắt đầu phiên.</b> Streamer 1 mở luồng chính, sau đó các tài khoản khác lần lượt kết nối. <b>Watcher chỉ theo dõi Streamer 1.</b> Dừng phiên để sửa danh sách.</li>
+      <li><b>Science &amp; quyền riêng tư.</b> Ứng dụng gửi tín hiệu Go Live (Science) như BadgeMaxxer và chỉ tính giờ khi có người xem, khi Discord xác nhận tín hiệu và quyền riêng tư đã bật. Ứng dụng chỉ đọc cài đặt quyền riêng tư, không tự thay đổi thay bạn.</li>
+      <li><b>Huy hiệu &amp; vòng 10 giờ.</b> Ứng dụng đọc tiến độ huy hiệu Streaming lúc bắt đầu và mỗi giờ. Mỗi tài khoản tính tối đa 10 giờ, nghỉ 60 phút rồi tự chạy lại vòng mới từ 0. Tiến độ lưu theo ID Discord (không lưu token) trong %LOCALAPPDATA%\StreamBadge\state.json.</li>
+    </ol>
+    <div class="diagnostics">
+      <button id="check" class="outline">Kiểm tra máy</button>
+      <span id="result" role="status">Kiểm tra thư viện mà không đăng nhập Discord.</span>
+    </div>
+  </dialog>
+  <dialog id="duration">
+    <div class="dialog-heading"><h2>Thời lượng phát</h2><button class="dismiss" title="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <form method="dialog">
+      <label for="custom" class="caption">Số phút</label>
+      <div class="field"><input id="custom" type="number" required min="1" max="999999" step="1" value="45"></div>
+      <button class="apply" value="save">Áp dụng</button>
+    </form>
+  </dialog>
+  <dialog id="picture">
+    <img alt="Khung hình xem trước">
+    <button class="dismiss" title="Đóng"><svg><use href="#i-close"/></svg></button>
+  </dialog>
+  <script>/*SCRIPT*/</script>
+</body>
+</html>

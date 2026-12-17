@@ -1,0 +1,25 @@
+[Unit]
+Description=StreamBadge - Streamer and Watcher
+Wants=network-online.target
+After=network-online.target
+# Pace retries in [Service] so a long network outage cannot exhaust a burst.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=streambadge
+Group=streambadge
+WorkingDirectory=/opt/streambadge
+ExecStart=/usr/bin/bash /opt/streambadge/run.sh
+Restart=on-failure
+RestartPreventExitStatus=2
+RestartSec=20
+RestartSteps=4
+RestartMaxDelaySec=5min
+KillMode=mixed
+TimeoutStopSec=15
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

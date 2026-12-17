@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!requirements-vps.txt
+!session.py
+!vps.py
+!Streamer/
+Streamer/*
+!Streamer/package*.json
+!Streamer/*.js
+!Streamer/background.h264
+!Watcher/
+Watcher/*
+!Watcher/*.py
